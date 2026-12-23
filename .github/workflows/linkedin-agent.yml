@@ -152,7 +152,7 @@ jobs:
             echo "WARNING SERPAPI_KEY is EMPTY or NOT SET"
             echo "   Please verify the secret value in GitHub Settings Secrets"
           else
-            echo "OK SERPAPI_KEY is set (first 10 chars: ${SERPAPI_KEY:0:10}...)"
+            echo "OK SERPAPI_KEY is set"
           fi
 
       - name: "🚀 Run LinkedIn Agent"

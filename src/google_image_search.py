@@ -39,7 +39,7 @@ SERPAPI_URL = "https://serpapi.com/search"
 
 # Debug: log if SERPAPI_KEY is set on module load
 if SERPAPI_KEY:
-    log.info(f"SERPAPI_KEY loaded successfully (first 10 chars: {SERPAPI_KEY[:10]}...)")
+    log.info("SERPAPI_KEY loaded successfully")
 else:
     log.warning("SERPAPI_KEY not found in environment — Internet image search will be disabled")
 
@@ -212,6 +212,23 @@ def _relevance_score(url, topic_name, title=""):
     path_hits = sum(1 for kw in keywords if kw in path_lower)
     title_hits = sum(1 for kw in keywords if kw in title_lower)
     return min(path_hits * 2 + title_hits * 2, 6)
+
+# Words too broad to show on their own that an image is about the topic.
+_BROAD_TERMS = {
+    "the", "and", "for", "with", "how", "why", "new", "your", "from", "teams",
+    "anthropic", "claude", "openai", "google", "microsoft", "github",
+    "impact", "metrics", "tools", "news", "update",
+}
+
+
+def _matches_topic(url, topic_name, title=""):
+    """True only if the image title/path shares two specific words with the topic."""
+    from urllib.parse import urlparse
+    words = {w for w in re.split(r"\W+", topic_name.lower()) if len(w) >= 3}
+    specific = words - _GENERIC_TERMS - _BROAD_TERMS
+    text = set(re.split(r"[\W_]+", f"{title} {urlparse(url).path}".lower()))
+    hits = [w for w in specific if w in text or w.rstrip("s") in text]
+    return bool(specific) and len(hits) >= min(2, len(specific))
 
 # ── Image quality checks ──────────────────────────────────────────────────────
 
@@ -397,6 +414,8 @@ def fetch_diagram_image(topic_name, post_text=""):
             title = item.get("title", "")
             if _is_pr_announcement(title, url):
                 log.info(f"  Skipping PR/award announcement: {title[:70]}")
+                continue
+            if not _matches_topic(url, topic_name, title):
                 continue
             seen_urls.add(url)
             priority  = _source_priority(url)
