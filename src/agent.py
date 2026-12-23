@@ -32,8 +32,8 @@ ENGAGEMENT_TRACKER_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)
 DIAGRAM_ROTATION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".diagram_rotation.json")
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.3-70b-versatile"
-MODEL_FALLBACK = "llama3-70b-8192"  # Faster, higher rate limits for 429 fallback
+MODEL = "openai/gpt-oss-120b"
+MODEL_FALLBACK = "openai/gpt-oss-20b"  # Faster, higher rate limits for 429 fallback
 
 USER_NAME = os.environ.get("USER_NAME", os.environ.get("AUTHOR_NAME", "Komal Batra"))
 
@@ -1075,7 +1075,8 @@ def call_ai(prompt, system, json_mode=False):
                 {"role": "system", "content": system},
                 {"role": "user", "content": prompt},
             ],
-            "max_tokens": 2048 if json_mode else 1800,
+            "max_tokens": 3500,
+            "reasoning_effort": "low",  # reasoning tokens count toward max_tokens
             "temperature": 0.85,
         }
         
@@ -5324,7 +5325,7 @@ Current post:
             "[SKIPPED] AI generation failed — fallback template was not published live.",
             dry_run=True, score_card=score_card,
         )
-        return
+        sys.exit(1)
 
     # ── POST TO LINKEDIN ───────────────────────────────────────────────────────
     title_line = f"📌 {_LAST_NEWS_SUBJECT or _LAST_TOPIC_SUBJECT or diagram_title or topic['name']}\n\n"
