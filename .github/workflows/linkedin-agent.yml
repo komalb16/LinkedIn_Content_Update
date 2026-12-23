@@ -186,6 +186,8 @@ jobs:
             fi
             if [ -n "${{ github.event.inputs.post_mode }}" ] && [ "${{ github.event.inputs.post_mode }}" != "auto" ]; then
               ARGS="$ARGS --mode ${{ github.event.inputs.post_mode }}"
+            elif [ -z "${{ github.event.inputs.topic_id }}" ]; then
+              ARGS="$ARGS --mode trending"
             fi
             if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
               ARGS="$ARGS --dry-run"
