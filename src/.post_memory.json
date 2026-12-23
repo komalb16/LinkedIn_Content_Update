@@ -1,12 +1,5 @@
 [
   {
-    "timestamp": "2026-06-01T12:46:40.233622",
-    "topic_id": "llm-agents",
-    "topic_name": "LLM Agents Architecture",
-    "category": "topic",
-    "text": "Almost everyone falls into one of five levels when implementing LLM Agents Architecture: \ud83d\udd34 beginners, \ud83d\udfe1 explorers, \ud83d\udfe2 integrators, \ud83d\udff5 optimizers, or \ud83d\udfe3 masters.\n\nI've seen teams struggle with open-ended tasks, and I was wrong to think that adding more complexity would help.\n\nWhen you first embark on this journey, it's essential to identify the problem you're trying to solve and understand the needs of your project. This initial step is critical in determining the overall direction of your implementation.\n\nAs you progress, you'll need to gather and prepare the necessary data to feed into your system. This data will serve as the foundation for your LLM Agents, and its quality will directly impact the performance of your architecture.\n\nOnce you have your data in place, you can begin building your LLM Agents Architecture. I've found that using the simplest architecture that works is key, as it allows for easier maintenance and scalability.\n\nAs your system grows, you'll need to consider how to scale it effectively. This involves careful planning and strategic decision-making to ensure that your architecture can handle increased traffic and demand.\n\nWhich level are you? \ud83d\udcac What's the most significant challenge you've faced when implementing LLM Agents Architecture, and how did you overcome it?"
-  },
-  {
     "timestamp": "2026-06-01T22:15:33.157075",
     "topic_id": "docker-cheatsheet",
     "topic_name": "Docker Mastery",
@@ -838,5 +831,12 @@
     "topic_name": "Platform Engineering for AI Teams",
     "category": "topic",
     "text": "\ud83d\udccc Anthropic Claude Approvals policy engine impact metrics\n\nAnthropic just cut code\u2011review reverts by 66% \u2013 and it wasn\u2019t magic, it was policy\u2011driven routing.\n\nI\u2019ve seen teams drown in noisy PRs, so the Claude\u202fApprovals engine is a breath of fresh air. By classifying changes into zero, one, or two\u2011review paths, it lets trivial updates sail automatically while flagging risky diffs for human eyes. The daily audit logs give concrete metrics, so you can actually prove the \u201coutcome\u2011driven\u201d claim instead of guessing.\n\nPull request \u2192 Policy engine decides reviewers (0\u20112)\nIf 0 reviewers \u2192 auto\u2011merge after tests pass\nWhen 1\u20112 reviewers \u2192 route to assigned human(s)\nDaily audit \u2192 revert rate, reviewer load, false\u2011positive count\n\nWhat matters to us building high\u2011velocity services is predictability. The 2\u2011third reduction in reverts translates directly into faster CI pipelines, fewer hot\u2011fixes, and clearer ownership. It also surfaces a new cost model: you trade a tiny amount of compute for a massive drop in manual triage. The trade\u2011off is transparent because the audit surface lets you tune thresholds per repo.\n\n\ud83d\udcac How would you integrate a policy engine like Claude\u202fApprovals into a monorepo with mixed languages and legacy tooling?"
+  },
+  {
+    "timestamp": "2026-12-23T02:19:04.065704",
+    "topic_id": "aws-architecture",
+    "topic_name": "AWS Architecture Patterns",
+    "category": "topic",
+    "text": "\ud83d\udccc Anthropic Claude Approvals code review revert reduction\n\nAnthropic\u2019s \u201cClaude Approvals\u201d slashed code\u2011review reverts by\u202f66% \u2013 a reminder that smarter routing beats more reviewers every time.\n\nI dug into the beta policy engine they released. By classifying PRs into three risk buckets, the system automatically assigns zero, one, or two human eyes. The daily audit logs then surface any drift, letting the team retrain the policy model instead of chasing endless manual triage. The result? Two\u2011thirds fewer rollbacks, faster cycle times, and a measurable drop in reviewer fatigue.\n\nRisk bucket \u2192 Human reviewers\nLow      \u2192 0\nMedium   \u2192 1\nHigh     \u2192 2\nDaily audit \u2192 policy tweak\n\nWhat this proves is that outcome\u2011driven policies can replace blanket reviewer mandates without sacrificing quality. For teams drowning in PR volume, the key isn\u2019t more heads but a decision engine that knows when a human is truly needed. It also forces you to surface concrete metrics (revert rate, audit findings) that drive continuous improvement.\n\n\ud83d\udcac How are you currently assigning reviewers in high\u2011throughput repos, and have you tried any policy\u2011based routing to cut down on reverts?\n\nImage source: medium.com"
   }
 ]
