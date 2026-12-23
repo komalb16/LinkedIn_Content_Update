@@ -193,7 +193,7 @@ jobs:
             # --manual only when explicitly requested via skip_schedule=true.
             # workflow_dispatch alone does NOT bypass the schedule — this
             # prevents accidental double-posts from stray "Run workflow" clicks.
-            if [ "${{ github.event.inputs.skip_schedule }}" = "true" ]; then
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
               ARGS="$ARGS --manual"
             fi
             python agent.py $ARGS
