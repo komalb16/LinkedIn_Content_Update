@@ -384,7 +384,20 @@ def _is_pr_announcement(title, url=""):
     return any(p in text for p in _PR_ANNOUNCEMENT_PATTERNS)
 
 
+LAST_SOURCE = ""  # who to credit for the last image returned
+
+
+def _source_name(item):
+    """Domain of the page the image was found on (not the image CDN)."""
+    from urllib.parse import urlparse
+    host = urlparse(item.get("link", "")).netloc.lower()
+    return host.removeprefix("www.")
+
+
 def fetch_diagram_image(topic_name, post_text=""):
+    global LAST_SOURCE
+    LAST_SOURCE = ""
+    sources = {}
     """
     Search Google Images via SerpApi for a technical diagram.
     Returns (image_bytes, source_url).
@@ -417,6 +430,9 @@ def fetch_diagram_image(topic_name, post_text=""):
                 continue
             if not _matches_topic(url, topic_name, title):
                 continue
+            if not _source_name(item):
+                continue  # never use an image we cannot credit
+            sources[url] = _source_name(item)
             seen_urls.add(url)
             priority  = _source_priority(url)
             relevance = _relevance_score(url, topic_name, title=title)
@@ -450,6 +466,7 @@ def fetch_diagram_image(topic_name, post_text=""):
         raw = _download_and_validate(url)
         if raw:
             log.info(f"  Selected: {url}")
+            LAST_SOURCE = sources[url]
             return raw, url
 
     log.warning(f"All candidates failed for '{topic_name}'")

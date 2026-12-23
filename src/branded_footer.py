@@ -198,6 +198,22 @@ def add_branded_footer(
     return out
 
 
+def add_shared_footer(img, author_name, source):
+    """Banner for someone else's image: says who shared it and where it is from."""
+    width, height = img.size
+    footer_h = max(70, int(width * 0.09))
+    out = Image.new("RGB", (width, height + footer_h), FOOTER_BG)
+    out.paste(img, (0, 0))
+    draw = ImageDraw.Draw(out)
+    draw.rectangle([(0, height), (width, height + 4)], fill=FOOTER_BORDER_TOP)
+    x = int(width * 0.025)
+    draw.text((x, height + int(footer_h * 0.18)), f"Shared by {author_name}",
+              font=_load_font(max(18, int(width * 0.026)), bold=True), fill=NAME_COLOR)
+    draw.text((x, height + int(footer_h * 0.60)), f"Image source: {source}",
+              font=_load_font(max(13, int(width * 0.018)), bold=False), fill=TAGLINE_COLOR_2)
+    return out
+
+
 # ── Bytes wrapper ─────────────────────────────────────────────────────────────
 
 def add_branded_footer_to_bytes(

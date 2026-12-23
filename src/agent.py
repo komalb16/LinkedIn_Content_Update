@@ -4558,6 +4558,18 @@ def _resolve_visual_metadata(topic, post_text, mode, fallback_type, fallback_str
     diagram_structure = _sanitize_visual_structure(diagram_structure, diagram_title or topic["name"])
     return diagram_title, diagram_type, diagram_structure
 
+def _add_image_credit(text, source):
+    """Name the web image's source in the post, above any closing hashtags."""
+    if not source:
+        return text
+    lines = text.rstrip().split("\n")
+    at = len(lines)
+    while at and (not lines[at - 1].strip() or lines[at - 1].lstrip().startswith("#")):
+        at -= 1
+    lines[at:at] = ["", f"Image source: {source}"]
+    return "\n".join(lines)
+
+
 # ─── POST MODE ────────────────────────────────────────────────────────────────
 
 def get_post_mode():
@@ -5278,6 +5290,7 @@ Current post:
         full_post_text = _finalize_post_text(topic, full_post_text, structure=diagram_structure, diagram_type=diagram_type)
         publish_text = _render_linkedin_text(full_post_text)
         publish_text = _normalize_hashtags(publish_text)  # Fix: strip any leaked hashtag# tokens
+        publish_text = _add_image_credit(publish_text, diagram_gen.image_source)
         with open("output_post_" + topic["id"] + ".txt", "w", encoding="utf-8") as f:
             f.write(publish_text)
             
@@ -5337,6 +5350,7 @@ Current post:
     full_post_text = _finalize_post_text(topic, full_post_text, structure=diagram_structure, diagram_type=diagram_type)
     publish_text = _render_linkedin_text(full_post_text)
     publish_text = _normalize_hashtags(publish_text)  # Fix: strip any leaked hashtag# tokens
+    publish_text = _add_image_credit(publish_text, diagram_gen.image_source)
     with open("output_post_" + topic["id"] + ".txt", "w", encoding="utf-8") as f:
         f.write(publish_text)
         

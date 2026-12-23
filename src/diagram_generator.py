@@ -28,7 +28,8 @@ import requests
 from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageStat
-from branded_footer import add_branded_footer
+from branded_footer import add_branded_footer, add_shared_footer
+import google_image_search
 from google_image_search import fetch_diagram_image, add_attribution_footer
 try:
     _DIAGRAM_AUTHOR = os.environ.get("USER_NAME") or os.environ.get("AUTHOR_NAME") or "Komal Batra"
@@ -4750,6 +4751,7 @@ class DiagramGenerator:
         log.info("Diagram output dir: " + OUTPUT_DIR + "/")
 
     def save_svg(self, svg_content, topic_id, topic_name="", diagram_type="Architecture Diagram", structure=None, post_text="", topic_name_override=None):
+        self.image_source = ""  # set only when a web image is used
         # Use post-derived subject for image search if provided
         search_name = topic_name_override or topic_name
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -4793,6 +4795,7 @@ class DiagramGenerator:
             
         )
         if img_bytes:
+            self.image_source = google_image_search.LAST_SOURCE
             png_filename = filename.replace(".svg", ".png")
             try:
                 from PIL import Image, ImageDraw, ImageFont
@@ -4800,38 +4803,7 @@ class DiagramGenerator:
                 bg = Image.new("RGBA", img.size, (255, 255, 255, 255))
                 img = Image.alpha_composite(bg, img).convert("RGB")
 
-                # ── Crop dark header/banner baked into source image ────────────
-                # Many scraped sites have a dark header bar as part of the image.
-                # Scan rows from top; crop any band where >60% pixels are near-black.
-                try:
-                    _w, _h = img.size
-                    _crop_top = 0
-                    _pixels = img.load()
-                    for _row in range(int(_h * 0.25)):  # scan top 25% max
-                        _dark = sum(
-                            1 for _col in range(_w)
-                            if _pixels[_col, _row][0] < 50
-                            and _pixels[_col, _row][1] < 50
-                            and _pixels[_col, _row][2] < 50
-                        )
-                        if _dark / max(_w, 1) > 0.60:
-                            _crop_top = _row + 1
-                        elif _crop_top > 0:
-                            break  # first non-dark row after dark band — stop
-                    if _crop_top > 4:
-                        img = img.crop((0, _crop_top, _w, _h))
-                        log.info(f"Cropped dark header band: {_crop_top}px from top")
-                except Exception as _ce:
-                    log.warning(f"Header crop failed (non-fatal): {_ce}")
-
-                width, height = img.size
-
-                # ── Footer strip ───────────────────────────────────────────
-                # Minimum 52px so text is never cramped; scale up for large images
-                footer_h = max(52, int(height * 0.07))
-                foot_font_size = max(14, int(width * 0.026))
-
-                footer_img = add_branded_footer(img, author_name=_COPYRIGHT_NAME)
+                footer_img = add_shared_footer(img, _COPYRIGHT_NAME, google_image_search.LAST_SOURCE)
                 footer_img.save(png_filename)
                 log.info(f"Internet diagram saved with attribution footer: {png_filename}")
                 return png_filename
