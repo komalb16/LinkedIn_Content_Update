@@ -1,12 +1,5 @@
 [
   {
-    "timestamp": "2026-06-01T22:15:33.157075",
-    "topic_id": "docker-cheatsheet",
-    "topic_name": "Docker Mastery",
-    "category": "topic",
-    "text": "\ud83d\udccc Docker Mastery\n\nThe hardest part of Docker Mastery isn't the technology. It's the trade-offs.\n\nMy current lens: The 20% of Docker knowledge that covers 80% of daily use. I optimize for clarity first, then scale, then cost. \ud83d\ude80\n\nThe fastest way to improve outcomes is to choose the simplest design that still meets reliability goals. That keeps systems easier to debug, cheaper to run, and safer to evolve. \ud83e\udde0\n\nDocker Client\nDocker Host\nDocker Hub\n\n\ud83d\udcac If you had to simplify one part of your current architecture this week, what would you change first?"
-  },
-  {
     "timestamp": "2026-06-02T00:21:24.603934",
     "topic_id": "agentic-ai-decision-tree",
     "topic_name": "Agentic AI Decision Tree",
@@ -838,5 +831,12 @@
     "topic_name": "AWS Architecture Patterns",
     "category": "topic",
     "text": "\ud83d\udccc Anthropic Claude Approvals code review revert reduction\n\nAnthropic\u2019s \u201cClaude Approvals\u201d slashed code\u2011review reverts by\u202f66% \u2013 a reminder that smarter routing beats more reviewers every time.\n\nI dug into the beta policy engine they released. By classifying PRs into three risk buckets, the system automatically assigns zero, one, or two human eyes. The daily audit logs then surface any drift, letting the team retrain the policy model instead of chasing endless manual triage. The result? Two\u2011thirds fewer rollbacks, faster cycle times, and a measurable drop in reviewer fatigue.\n\nRisk bucket \u2192 Human reviewers\nLow      \u2192 0\nMedium   \u2192 1\nHigh     \u2192 2\nDaily audit \u2192 policy tweak\n\nWhat this proves is that outcome\u2011driven policies can replace blanket reviewer mandates without sacrificing quality. For teams drowning in PR volume, the key isn\u2019t more heads but a decision engine that knows when a human is truly needed. It also forces you to surface concrete metrics (revert rate, audit findings) that drive continuous improvement.\n\n\ud83d\udcac How are you currently assigning reviewers in high\u2011throughput repos, and have you tried any policy\u2011based routing to cut down on reverts?\n\nImage source: medium.com"
+  },
+  {
+    "timestamp": "2026-12-23T14:52:16.108092",
+    "topic_id": "trend-mistral-discovery-ai",
+    "topic_name": "Mistral in Production",
+    "category": "topic",
+    "text": "\ud83d\udccc Mistral production pipeline latency control\n\nI deployed Mistral into a live analytics pipeline and the first 24\u202fhours were a silent crash\u2014latency spiked to 3\u202fs and the cost alarm lit up.\n\n1\ufe0f\u20e3 The Urgency of Production AI\nThe gap between dev and prod grows when models drift; a 200\u202fms delay can double SLA breach costs.\n\u2705 Monitor latency continuously\n\u2705 Alert on cost thresholds\n\nRouting every request through an API gateway lets us enforce token limits and retry policies before hitting the model.\n\u2705 Token quota per user\n\u2705 Circuit breaker per endpoint\n\nCollecting requests in 100\u2011token windows reduces round\u2011trips; a single batch of 50 requests cuts API calls by 90\u202f%.\n\u2705 Queue size 100 tokens\n\u2705 Batch interval 200\u202fms\n\nCap the prompt length, enforce a max reply size, and penalize oversized tokens to keep cost in check.\n\u2705 Prompt \u2264 256 tokens\n\u2705 Reply \u2264 128 tokens\n\nInstrument every gateway hit, batch job, and model call; log token usage and latency per batch for audit.\n\u2705 Log token count\n\u2705 Log latency per batch\n\nMost teams ignore batch size limits, forget to back\u2011off on rate limits, or log nothing\u2014leading to silent failures.\n\u2705 Validate batch size limits\n\u2705 Implement exponential back\u2011off\n\u2705 Log every retry\n\nThe hard lesson: when the gateway crashed, the entire pipeline froze because we hadn\u2019t logged batch retries.\n\ud83d\udcac How do you enforce token limits in your gateway? Drop a concrete tool or rule you use.\n\n2\ufe0f\u20e3 Urgency of Production AI\n\nImage source: notes.cs61c.org"
   }
 ]
