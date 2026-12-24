@@ -1,12 +1,5 @@
 [
   {
-    "timestamp": "2026-06-02T00:21:24.603934",
-    "topic_id": "agentic-ai-decision-tree",
-    "topic_name": "Agentic AI Decision Tree",
-    "category": "topic",
-    "text": "Agentic AI Decision Tree looks simple until you have to run it in production.\n\nMy current lens: The hard part is not building agents. It is deciding when you do not need them.. I optimize for clarity first, then scale, then cost. \ud83d\ude80\n\nThe fastest way to improve outcomes is to choose the simplest design that still meets reliability goals. That keeps systems easier to debug, cheaper to run, and safer to evolve. \ud83e\udde0\n\nTask Shape\nNeed Retrieval\nNeed Tools\nComplexity\nDecision\n\n\ud83d\udcac If you had to simplify one part of your current architecture this week, what would you change first?"
-  },
-  {
     "timestamp": "2026-06-02T15:02:14.784120",
     "topic_id": "ai-observability",
     "topic_name": "AI Observability with OpenTelemetry",
@@ -838,5 +831,12 @@
     "topic_name": "Mistral in Production",
     "category": "topic",
     "text": "\ud83d\udccc Mistral production pipeline latency control\n\nI deployed Mistral into a live analytics pipeline and the first 24\u202fhours were a silent crash\u2014latency spiked to 3\u202fs and the cost alarm lit up.\n\n1\ufe0f\u20e3 The Urgency of Production AI\nThe gap between dev and prod grows when models drift; a 200\u202fms delay can double SLA breach costs.\n\u2705 Monitor latency continuously\n\u2705 Alert on cost thresholds\n\nRouting every request through an API gateway lets us enforce token limits and retry policies before hitting the model.\n\u2705 Token quota per user\n\u2705 Circuit breaker per endpoint\n\nCollecting requests in 100\u2011token windows reduces round\u2011trips; a single batch of 50 requests cuts API calls by 90\u202f%.\n\u2705 Queue size 100 tokens\n\u2705 Batch interval 200\u202fms\n\nCap the prompt length, enforce a max reply size, and penalize oversized tokens to keep cost in check.\n\u2705 Prompt \u2264 256 tokens\n\u2705 Reply \u2264 128 tokens\n\nInstrument every gateway hit, batch job, and model call; log token usage and latency per batch for audit.\n\u2705 Log token count\n\u2705 Log latency per batch\n\nMost teams ignore batch size limits, forget to back\u2011off on rate limits, or log nothing\u2014leading to silent failures.\n\u2705 Validate batch size limits\n\u2705 Implement exponential back\u2011off\n\u2705 Log every retry\n\nThe hard lesson: when the gateway crashed, the entire pipeline froze because we hadn\u2019t logged batch retries.\n\ud83d\udcac How do you enforce token limits in your gateway? Drop a concrete tool or rule you use.\n\n2\ufe0f\u20e3 Urgency of Production AI\n\nImage source: notes.cs61c.org"
+  },
+  {
+    "timestamp": "2026-12-24T01:20:54.104449",
+    "topic_id": "trend-pragmatic-essay-insights",
+    "topic_name": "Essay Review Takeaways",
+    "category": "topic",
+    "text": "\ud83d\udccc Pragmatic Engineer code review checklist for production systems\n\nI once froze a live deployment because a refactor added a hidden dependency that blew the cache hit rate from 95% to 60% in just 12\u202fhours.\n\nReviewers often focus on syntax, not on how a change alters runtime behavior.\n\u2705 Spot hidden imports\n\u2705 Check cache invalidation rules\n\u2705 Verify external API contracts\n\nEvery patch should be evaluated under a \u201cwhat\u2011if\u201d lens: what would the system do if this line changed?\n\ud83d\udd39 Run unit tests with mocks\n\ud83d\udd39 Observe metrics pre\u2011 and post\u2011merge\n\ud83d\udd39 Record side\u2011effect logs\n\nThe pipeline runs a smoke test, compares key KPIs, and flags regressions before approval.\n\u2705 Deploy to staging\n\u2705 Capture latency curves\n\u2705 Auto\u2011rollback if thresholds breach\n\nIntegrate static analysis with runtime observation, and make rollback a first\u2011class citizen.\n\ud83d\udd39 Use canary releases for hotfixes\n\ud83d\udd39 Store metric snapshots in a shared artifact\n\ud83d\udd39 Require a pass on the regression check\n\n1\ufe0f\u20e3 Common Mistakes \u2014 Assuming tests cover\nMany teams skip the regression KPI check, believing unit coverage suffices.\n\u2705 Verify cache hit ratios\n\u2705 Check database lock contention\n\u2705 Test with production\u2011like data volumes\n\nThe lesson? Treat every review as a safety net that guards against hidden regressions.\n\n\ud83d\udcac What\u2019s the one metric you always check before merging a refactor?\n\nImage source: medium.com"
   }
 ]
