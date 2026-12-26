@@ -1,12 +1,5 @@
 [
   {
-    "timestamp": "2026-06-02T15:02:14.784120",
-    "topic_id": "ai-observability",
-    "topic_name": "AI Observability with OpenTelemetry",
-    "category": "topic",
-    "text": "\ud83d\udccc AI Observability with OpenTelemetry\n\nNobody talks about the failure modes in AI Observability with OpenTelemetry. Let's fix that.\n\nMy current lens: Practical implementation guidance, trade-offs, and mistakes to avoid. I optimize for clarity first, then scale, then cost. \ud83d\ude80\n\nThe fastest way to improve outcomes is to choose the simplest design that still meets reliability goals. That keeps systems easier to debug, cheaper to run, and safer to evolve. \ud83e\udde0\n\n\ud83d\udcac If you had to simplify one part of your current architecture this week, what would you change first?"
-  },
-  {
     "timestamp": "2026-06-02T23:56:34.295255",
     "topic_id": "platform-engineering",
     "topic_name": "Platform Engineering",
@@ -838,5 +831,12 @@
     "topic_name": "Essay Review Takeaways",
     "category": "topic",
     "text": "\ud83d\udccc Pragmatic Engineer code review checklist for production systems\n\nI once froze a live deployment because a refactor added a hidden dependency that blew the cache hit rate from 95% to 60% in just 12\u202fhours.\n\nReviewers often focus on syntax, not on how a change alters runtime behavior.\n\u2705 Spot hidden imports\n\u2705 Check cache invalidation rules\n\u2705 Verify external API contracts\n\nEvery patch should be evaluated under a \u201cwhat\u2011if\u201d lens: what would the system do if this line changed?\n\ud83d\udd39 Run unit tests with mocks\n\ud83d\udd39 Observe metrics pre\u2011 and post\u2011merge\n\ud83d\udd39 Record side\u2011effect logs\n\nThe pipeline runs a smoke test, compares key KPIs, and flags regressions before approval.\n\u2705 Deploy to staging\n\u2705 Capture latency curves\n\u2705 Auto\u2011rollback if thresholds breach\n\nIntegrate static analysis with runtime observation, and make rollback a first\u2011class citizen.\n\ud83d\udd39 Use canary releases for hotfixes\n\ud83d\udd39 Store metric snapshots in a shared artifact\n\ud83d\udd39 Require a pass on the regression check\n\n1\ufe0f\u20e3 Common Mistakes \u2014 Assuming tests cover\nMany teams skip the regression KPI check, believing unit coverage suffices.\n\u2705 Verify cache hit ratios\n\u2705 Check database lock contention\n\u2705 Test with production\u2011like data volumes\n\nThe lesson? Treat every review as a safety net that guards against hidden regressions.\n\n\ud83d\udcac What\u2019s the one metric you always check before merging a refactor?\n\nImage source: medium.com"
+  },
+  {
+    "timestamp": "2026-12-26T16:14:56.918945",
+    "topic_id": "trend-ai-ml-legal-strategy",
+    "topic_name": "AI Funding & Compliance",
+    "category": "topic",
+    "text": "Nobody talks about how a sudden export\u2011control tweak can bring a live model to a halt.\n\nI once shipped a chatbot that processed health data. Weeks later a new ITAR rule required an additional certification step; the pipeline stalled and revenue dropped.\n\nRegulators keep tightening AI rules. Ignoring them turns a profitable feature into a legal liability.\n\nTreat policy as a first\u2011class citizen in the architecture, not an afterthought.\n\nUse metadata tags, audit trails, and automated license checks to surface risk before it hits production.\n\n1\ufe0f\u20e3 Best Practices \u2014 What production systems\n\u2705 Tag data with source, jurisdiction, and sensitivity\n\u2705 Automate export\u2011control validation in CI\n\u2705 Rotate API keys per region\n\n2\ufe0f\u20e3 Common Mistakes \u2014 Most engineers get\n\ud83d\udd39 Assume the model is the only risk factor\n\ud83d\udd39 Delay compliance reviews until the last sprint\n\ud83d\udd39 Ignore data provenance in third\u2011party feeds\n\nCompliance is a moving target; embed continuous monitoring so policy shifts never break the ship.\n\nI was wrong to think \u201cjust ship, then patch\u201d would work. The first time a sudden policy change stopped our model, we lost a month of uptime. Since then, we run a compliance gate in every deployment cycle, and we\u2019ve avoided downtime altogether.\n\n\ud83d\udcac How do you keep your AI roadmap agile amid policy shifts? Do you embed compliance gates in CI, or rely on post\u2011release reviews?\n\n3\ufe0f\u20e3 Funding & Compliance now matter\n\n4\ufe0f\u20e3 Build compliance into the product loop\n\n5\ufe0f\u20e3 Avoid treating compliance as a bolt\u2011on\n\n6\ufe0f\u20e3 Continuous monitoring is key\n\nImage source: userpilot.com"
   }
 ]
