@@ -1,12 +1,5 @@
 [
   {
-    "timestamp": "2026-06-04T14:09:40.760372",
-    "topic_id": "data-evolution",
-    "topic_name": "Data Architecture Evolution",
-    "category": "topic",
-    "text": "I've seen data pipelines fail because they relied on a single warehouse or lake.\n\nThis led to scalability issues and data inconsistencies \ud83d\udfe1.\n\n2\ufe0f\u20e3 Ingestion must handle varying data formats\n\n3\ufe0f\u20e3 Compute resources must be scalable\n\nData integration is key to avoiding these issues \ud83d\udd34.\nIngesting data from various sources, such as APIs, CDC, IoT, logs, and events, is crucial for a unified view \ud83d\udfe2.\n\nI've learned that a lakehouse approach, with open formats and scalable compute, solves the problems of both data lakes and warehouses \ud83d\udd35.\n\nData Architecture:\n\nData Consumers, such as BI tools and ML models, rely on this architecture to function effectively \ud83d\udfe3.\n\nWhich level are you? \ud83d\udcac What's your biggest challenge in implementing a lakehouse architecture?"
-  },
-  {
     "timestamp": "2026-06-04T22:28:08.858173",
     "topic_id": "ai-skills-map",
     "topic_name": "AI Skills & Technologies Map",
@@ -838,5 +831,12 @@
     "topic_name": "Laptop AI in Production",
     "category": "topic",
     "text": "\ud83d\udccc Frontier open\u2011source LLM inference on laptop GPU\n\nI ran a 7B open\u2011source model on a 16\u202fGB laptop GPU and hit sub\u20113\u202fms token latency. \ud83d\ude80\n\nMost engineers still think \u201cCPU\u2011only inference\u201d will scale, but the real bottleneck is cache churn and missing quant\u2011aware fine\u2011tuning.\n\n1\ufe0f\u20e3 Quant\u2011aware fine\u2011tuning unlocks GPU memory\nA few epochs of QAT shrink the model to 4\u2011bit without accuracy loss.\n\u2705 bitsandbytes\u202f4\u2011bit\n\u2705 GPTQ\u202fint4\n\n2\ufe0f\u20e3 KV\u2011cache sharding keeps latency low\nSplitting the KV cache across host RAM and GPU VRAM avoids OOM crashes during long chats.\n\u2705 torch\u2011cache\u2011shard\n\u2705 pinned\u2011memory buffers\n\n3\ufe0f\u20e3 Offload non\u2011critical layers to CPU\nRunning the final projection on the CPU saves 1\u202fGB of VRAM while keeping throughput.\n\u2705 deepspeed\u2011offload\n\u2705 huggingface\u202faccelerate\n\n4\ufe0f\u20e3 Dynamic batch sizing matches laptop power\nScaling batch size down when the GPU hits 85\u202f% utilization prevents throttling.\n\u2705 nvidia\u2011smi monitor\n\u2705 autoscale script\n\n5\ufe0f\u20e3 Profiling every inference pass catches\nI once missed a stray torch\u202fsync that added 200\u202fms per request; the profiler exposed it instantly.\n\u2705 pytorch\u2011profiler\n\u2705 nsight\u202fsystems\n\n6\ufe0f\u20e3 Simple serving stack beats heavyweight\nA single FastAPI process with uvicorn workers outperformed a Docker\u2011Swarm deployment on the same laptop.\n\u2705 uvicorn\u202fworkers\u202f=\u202f4\n\u2705 no\u2011container overhead\n\nPutting these pieces together turns a laptop into a production\u2011grade inference node for frontier\u2011level models. The lesson? Stop over\u2011estimating raw CPU power and start engineering the memory\u2011aware pipeline.\n\n\ud83d\udcac Which quantization tool saved you the most VRAM on a laptop deployment, and what unexpected failure did it reveal?\n\nImage source: kenhuangus.substack.com"
+  },
+  {
+    "timestamp": "2026-12-27T23:41:26.429370",
+    "topic_id": "trend-ai-agent-testing-best-practices",
+    "topic_name": "AI Agent Testing Tips",
+    "category": "topic",
+    "text": "\ud83d\udccc AI agent testing with deterministic mocks and replay pipelines\n\nI thought testing an AI agent was just unit\u2011testing its callbacks until the bot crashed.\n\nWhen an agent runs against real user data, hidden edge cases surface that pure unit tests miss.\n\nReplace external APIs, databases, and even the LLM with deterministic stubs so the agent\u2019s logic can be exercised reliably.\n\n\u2705 Seed the random generator\n\u2705 Cache prompt embeddings\n\u2705 Use a versioned mock database\n\n1\ufe0f\u20e3 Best Practices \u2014 End\u2011to\u2011end coverage\nRun a full scenario once, capture the sequence of actions, then replay that sequence nightly in a sandbox to surface drift.\n\n2\ufe0f\u20e3 Common Mistakes \u2014 Ignoring nondeterminism\nAssuming the same prompt always yields the same reply; this caused a 12\u2011hour outage when a new LLM version introduced subtle wording shifts.\n\nIntegrate continuous testing into the CI/CD pipeline, and let the agent\u2019s own logs surface failures before they hit users.\n\nWhich level are you?\n\n\ud83d\udcac What mock strategy did you adopt after your first agent failure?\n\n\ud83d\udd34 Level 1: No mocks, only unit tests\n\ud83d\udfe1 Level 2: Partial mocks, missing edge cases\n\ud83d\udfe2 Level 3: Full mocks, deterministic pipelines\n\ud83d\udd35 Level 4: Full mocks + replay, continuous\n\ud83d\udfe3 Level 5: Full mocks + replay + self\u2011healing logs\n\nImage source: levelup.gitconnected.com"
   }
 ]
