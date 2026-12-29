@@ -1,12 +1,5 @@
 [
   {
-    "timestamp": "2026-06-04T22:28:08.858173",
-    "topic_id": "ai-skills-map",
-    "topic_name": "AI Skills & Technologies Map",
-    "category": "topic",
-    "text": "I've seen teams overspend on AI infrastructure without a clear map of skills and technologies \ud83d\ude80.\n\n1\ufe0f\u20e3 Agentic AI requires a deep understanding\n\n2\ufe0f\u20e3 Generative AI relies on advanced neural\nTo navigate the AI ecosystem effectively, engineers must consider the interplay between different subfields, including NLP, computer vision, and robotics \ud83e\udd14.\n\nHoneycomb Map:\n\nThe fundamental idea is to identify which skills to learn and which technologies to adopt for each subfield \ud83d\udcda.\n\n1\ufe0f\u20e3 AI Ethics is crucial\n\n2\ufe0f\u20e3 Machine Learning is a key component\nBy understanding how these technologies work together, engineers can build more effective and efficient AI systems \ud83e\udd1d.\n\n\ud83d\udcac What's the most challenging AI skill for you to learn, and how do you plan to overcome it?"
-  },
-  {
     "timestamp": "2026-06-05T13:57:08.180683",
     "topic_id": "devsecops",
     "topic_name": "DevSecOps Practices",
@@ -838,5 +831,12 @@
     "topic_name": "AI Agent Testing Tips",
     "category": "topic",
     "text": "\ud83d\udccc AI agent testing with deterministic mocks and replay pipelines\n\nI thought testing an AI agent was just unit\u2011testing its callbacks until the bot crashed.\n\nWhen an agent runs against real user data, hidden edge cases surface that pure unit tests miss.\n\nReplace external APIs, databases, and even the LLM with deterministic stubs so the agent\u2019s logic can be exercised reliably.\n\n\u2705 Seed the random generator\n\u2705 Cache prompt embeddings\n\u2705 Use a versioned mock database\n\n1\ufe0f\u20e3 Best Practices \u2014 End\u2011to\u2011end coverage\nRun a full scenario once, capture the sequence of actions, then replay that sequence nightly in a sandbox to surface drift.\n\n2\ufe0f\u20e3 Common Mistakes \u2014 Ignoring nondeterminism\nAssuming the same prompt always yields the same reply; this caused a 12\u2011hour outage when a new LLM version introduced subtle wording shifts.\n\nIntegrate continuous testing into the CI/CD pipeline, and let the agent\u2019s own logs surface failures before they hit users.\n\nWhich level are you?\n\n\ud83d\udcac What mock strategy did you adopt after your first agent failure?\n\n\ud83d\udd34 Level 1: No mocks, only unit tests\n\ud83d\udfe1 Level 2: Partial mocks, missing edge cases\n\ud83d\udfe2 Level 3: Full mocks, deterministic pipelines\n\ud83d\udd35 Level 4: Full mocks + replay, continuous\n\ud83d\udfe3 Level 5: Full mocks + replay + self\u2011healing logs\n\nImage source: levelup.gitconnected.com"
+  },
+  {
+    "timestamp": "2026-12-29T00:57:39.934644",
+    "topic_id": "trend-trojan-claude-desktop",
+    "topic_name": "Securing LLM Deployments",
+    "category": "topic",
+    "text": "I just read a pull\u2011request comment: \u201cThe LLM binary was signed, so we can trust it.\u201d I was wrong. The binary ran in production and silently dropped a payload that logged every keystroke.\n\nAssuming a signed build is safe ignores the fact that the signer\u2019s key can be compromised.\n\u2705 Reproducible builds\n\u2705 Verify checksum against source\n\u2705 Enforce signed artifacts only\n\nRunning the model in isolation prevents a rogue process from reaching the rest of the stack.\n\ud83d\udd39 Firecracker microVM\n\ud83d\udd39 OS\u2011level namespaces\n\ud83d\udd39 Resource quotas\n\n1\ufe0f\u20e3 Runtime Monitoring Is Non\u2011Negotiable\nDetect anomalies before they hit users.\n\ud83d\udd12 Process whitelisting\n\ud83d\udd12 File system access logs\n\ud83d\udd12 Network egress controls\n\n2\ufe0f\u20e3 Continuous Auditing In Production\nPull the same source used for build and compare hashes at runtime.\n\u2705 Git SHA\u20111 check\n\u2705 Container image digest match\n\u2705 Signature chain validation\n\nSkipping reproducible builds, relying on ad\u2011hoc signing, and ignoring sandboxing.\n\nThese gaps let an attacker slip in through a seemingly trusted binary.\n\n3\ufe0f\u20e3 Remember the Core Rule\nOnly a signed, sandboxed, continuously verified build can be considered secure.\n\nRight now, we are at the point where every LLM binary goes through a reproducible build pipeline, is signed, and is launched inside a Firecracker VM with strict egress rules.\n\nThe truth nobody wants to admit: a single misstep in the build chain can expose every user session to a stealth trojan.\n\ud83d\udcac Have you implemented a reproducible build check for your LLM binaries? What tool did you choose?\n\n4\ufe0f\u20e3 Runtime Monitoring Is Non\u2011Negotiable\n\n5\ufe0f\u20e3 Continuous Auditing In Production\n\n6\ufe0f\u20e3 Remember the Core Rule\n\nImage source: medium.com"
   }
 ]

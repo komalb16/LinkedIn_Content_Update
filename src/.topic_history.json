@@ -1,30 +1,5 @@
 [
   {
-    "timestamp": "2026-06-07T00:15:04.740541",
-    "topic_id": "platform-engineering-ai",
-    "topic_name": "Platform Engineering for AI Teams",
-    "category": "Engineering",
-    "mode": "topic",
-    "status": "success",
-    "quality_score": 33,
-    "ab_variants": [
-      {
-        "variant_index": 1,
-        "score": 58,
-        "raw_score": 58,
-        "similarity": 0.0111,
-        "penalty": 0
-      },
-      {
-        "variant_index": 2,
-        "score": 21,
-        "raw_score": 21,
-        "similarity": 0.5513,
-        "penalty": 0
-      }
-    ]
-  },
-  {
     "timestamp": "2026-06-07T14:12:46.874679",
     "topic_id": "interview-llm-optimization-priority",
     "topic_name": "Interview: Llm_Optimization",
@@ -2101,6 +2076,31 @@
         "score": 66,
         "raw_score": 66,
         "similarity": 0.0053,
+        "penalty": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-29T00:57:39.936791",
+    "topic_id": "trend-trojan-claude-desktop",
+    "topic_name": "Securing LLM Deployments",
+    "category": "topic",
+    "mode": "trending",
+    "status": "success",
+    "quality_score": 76,
+    "ab_variants": [
+      {
+        "variant_index": 2,
+        "score": 78,
+        "raw_score": 78,
+        "similarity": 0.0143,
+        "penalty": 0
+      },
+      {
+        "variant_index": 1,
+        "score": 52,
+        "raw_score": 52,
+        "similarity": 0.0064,
         "penalty": 0
       }
     ]
