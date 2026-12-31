@@ -1,15 +1,5 @@
 [
   {
-    "timestamp": "2026-06-07T22:12:39.838182",
-    "topic_id": "aws-architecture",
-    "topic_name": "AWS Architecture Patterns",
-    "category": "Cloud",
-    "mode": "ai_news",
-    "status": "success",
-    "quality_score": 90,
-    "ab_variants": []
-  },
-  {
     "timestamp": "2026-06-08T21:57:38.956209",
     "topic_id": "story-ml-model-fine-tuning",
     "topic_name": "Model Observability Moment",
@@ -2116,6 +2106,31 @@
         "score": 50,
         "raw_score": 50,
         "similarity": 0.0054,
+        "penalty": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-31T23:26:24.260596",
+    "topic_id": "trend-own-luck-strategy",
+    "topic_name": "Own Luck Blueprint",
+    "category": "topic",
+    "mode": "trending",
+    "status": "success",
+    "quality_score": 62,
+    "ab_variants": [
+      {
+        "variant_index": 2,
+        "score": 42,
+        "raw_score": 42,
+        "similarity": 0.0118,
+        "penalty": 0
+      },
+      {
+        "variant_index": 3,
+        "score": 40,
+        "raw_score": 40,
+        "similarity": 0.0161,
         "penalty": 0
       }
     ]
