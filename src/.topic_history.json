@@ -1,30 +1,5 @@
 [
   {
-    "timestamp": "2026-06-08T21:57:38.956209",
-    "topic_id": "story-ml-model-fine-tuning",
-    "topic_name": "Model Observability Moment",
-    "category": "Story",
-    "mode": "story",
-    "status": "success",
-    "quality_score": 27,
-    "ab_variants": [
-      {
-        "variant_index": 1,
-        "score": 27,
-        "raw_score": 27,
-        "similarity": 0.0114,
-        "penalty": 0
-      },
-      {
-        "variant_index": 2,
-        "score": 21,
-        "raw_score": 21,
-        "similarity": 0.019,
-        "penalty": 0
-      }
-    ]
-  },
-  {
     "timestamp": "2026-06-08T23:20:26.319220",
     "topic_id": "ai-evals-guardrails",
     "topic_name": "AI Evals and Guardrails",
@@ -2131,6 +2106,31 @@
         "score": 40,
         "raw_score": 40,
         "similarity": 0.0161,
+        "penalty": 0
+      }
+    ]
+  },
+  {
+    "timestamp": "2027-01-01T15:45:29.113372",
+    "topic_id": "trend-river-1-base-scaling",
+    "topic_name": "Scaling 2.66T Model",
+    "category": "topic",
+    "mode": "trending",
+    "status": "success",
+    "quality_score": 62,
+    "ab_variants": [
+      {
+        "variant_index": 2,
+        "score": 66,
+        "raw_score": 66,
+        "similarity": 0.012,
+        "penalty": 0
+      },
+      {
+        "variant_index": 1,
+        "score": 39,
+        "raw_score": 39,
+        "similarity": 0.0286,
         "penalty": 0
       }
     ]
